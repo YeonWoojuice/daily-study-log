@@ -2,14 +2,10 @@
 
 ## 1. HashTable 개념
 
----
-
 - Key와 Value가 1대1 매핑되어 저장되는 자료구조다. (연관배열)
 - key로 Value를 도출한다.
 
 ## 2. HashTable 기능
-
----
 
 - 기능은 연관배열과 동일하다.
 - Key, Value가 주어었을때 두 값을 저장
@@ -18,8 +14,6 @@
 - key값이 주어졌을때 연관된 value값을 삭제한다.
 
 ## 3. HashTable 구조
-
----
 
 - key, hashfunction, hash, 저장소(slot, bucket)으로 구성됨
 
@@ -42,15 +36,11 @@
 
 ## 4. HashTable 동작 과정
 
----
-
 1. Key → Hash function 결과 = Hash
 2. Hash를 배열의 Index로 사용
 3. 해당 Index에 Value를 저장함.
 
 ## 5. Hash 충돌
-
----
 
 - 서로 다른 key가 Hash function에서 중복 Hash로 나오는 경우
 - 충돌이 많아질수록 시간복잡도가 O(1)에서 O(n)으로 증가
@@ -80,8 +70,6 @@
 
 ## HashTable 장점
 
----
-
 - 적은 리소스로 많은 데이터를 효율적으로 관리할 수 있다.
   - HDD, Cloud의 많은 데이터를 Hash로 매핑하여 작은 크기의 캐시 메모리로 프로세스를 관리할 수 있다.
 - 배열의 인덱스를 사용하기 때문에 빠른 검색, 삽입, 삭제가 된다. O(1)
@@ -93,16 +81,12 @@
 
 ## HashTable 단점
 
----
-
 - 충돌발생가능성
 - 공간복잡도 증가
 - 순서무시
 - 해시 함수에 의존
 
 ## HashTable vs HashMap
-
----
 
 Key-Value 구조 및 key에 대한 Hash가 Value를 관리하는것은 동일하다.
 
@@ -115,8 +99,6 @@ Key-Value 구조 및 key에 대한 Hash가 Value를 관리하는것은 동일하
    - Key-Value값으로 null이 허용
 
 ## HashTable 성능
-
----
 
 |  | 평균 | 최악 |
 | --- | --- | --- |
