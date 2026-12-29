@@ -1,0 +1,125 @@
+# 자료구조 - Hash Table
+
+## 1. HashTable 개념
+
+---
+
+- Key와 Value가 1대1 매핑되어 저장되는 자료구조다. (연관배열)
+- key로 Value를 도출한다.
+
+## 2. HashTable 기능
+
+---
+
+- 기능은 연관배열과 동일하다.
+- Key, Value가 주어었을때 두 값을 저장
+- key값이 주어졌을때 연관된 Value값을 조회한다
+- 기존 key값에 새로운 value가 주어졌을때, 기존 value를 새로은 value로 대체한다.
+- key값이 주어졌을때 연관된 value값을 삭제한다.
+
+## 3. HashTable 구조
+
+---
+
+- key, hashfunction, hash, 저장소(slot, bucket)으로 구성됨
+
+![HashTable 구조](images/hash-table/structure.png)
+
+- key
+  - 고유한 값.
+  - 저장공간의 효율을 위해 key값을 hash funtion에 입력하여 hash값으로 변경 후 저장.
+    - 왜그러냐면? key값은 길이가 다양한데, key값을 그대로 저장하면 key값의 길이만큼 저장소를 구성해야함.
+- hashfunciton
+  - key값을 hash값으로 변경해주는 역할
+  - 해시충돌이 발생할 확률을 줄이는것이 중요함.
+    - 해시충돌: 서로다른 key가 같은hash가 되는경우
+- hash
+  - hashfunction의 결과물
+  - 저장소에서 value와 매칭되어 저장
+- value
+  - 저장소에 최종적으로 저장되는 값
+  - 키와 매칭되어 검색, 삭제, 조회, 접근 가능
+
+## 4. HashTable 동작 과정
+
+---
+
+1. Key → Hash function 결과 = Hash
+2. Hash를 배열의 Index로 사용
+3. 해당 Index에 Value를 저장함.
+
+## 5. Hash 충돌
+
+---
+
+- 서로 다른 key가 Hash function에서 중복 Hash로 나오는 경우
+- 충돌이 많아질수록 시간복잡도가 O(1)에서 O(n)으로 증가
+
+### 1. Separate Chaining
+
+- JDK 내부에서 사용하는 충돌처리 방식
+- Linked List (데이터 6개 이하) Red-Black Tree (데이터 8개 이상) 사용
+
+![Separate Chaining](images/hash-table/separate-chaining.png)
+
+- Linked List를 사용시 충돌이 발생하면 충돌이 발생한 index가 가리키는 Linked List에 노드를 추가하여 Value를 삽입
+- key에 대한 value 탐색 시에는 index가 가리키고 있는 Linked List를 선형탐색하여 Value를 반환 (삭제도 마찬가지)
+- Linked List 구조를 사용하기 때문에 추가 데이터 수 제약이 적다.
+
+### 2. Open Addressing
+
+- 추가 메모리 공간을 사용하지 않고, HashTable공간에 빈공간을 사용하는 방법
+- Seperate Chaining 방식에 비해 적은 메모리를 사용한다.
+- 선형 탐사, 이차 탐사, 이중 해시 방법이 있다.
+
+### 3. Resizing
+
+- 저장공간이 일정수준 채워지면, Separate Chaining은 성능을 향상시키기 위해, Open Adressing은 배열크기 확장을 위해 Resizing을 한다.
+- 보통 두배로 확장한다.
+- 확장 임계점은 현재 데이터 개수가 Hash Bucket 개수의 75% 가 될때이다.
+
+## HashTable 장점
+
+---
+
+- 적은 리소스로 많은 데이터를 효율적으로 관리할 수 있다.
+  - HDD, Cloud의 많은 데이터를 Hash로 매핑하여 작은 크기의 캐시 메모리로 프로세스를 관리할 수 있다.
+- 배열의 인덱스를 사용하기 때문에 빠른 검색, 삽입, 삭제가 된다. O(1)
+  - HashTable의 경우 인덱스는 데이터의 고유한 위치이기 때문에 삽입 삭제시 다른 데이터를 이동할 필요가 없어 삽입, 삭제속도도 빠른편이다.
+- Key와 Hash 사이의 연관성이 없어서 보안에 유리하다
+- 데이터 캐싱에 많이 사용된다.
+  - get, put기능 캐시 로직 추가시 hit하는 데이터 바로검색 가능
+- 중복 제거에 유용하다.
+
+## HashTable 단점
+
+---
+
+- 충돌발생가능성
+- 공간복잡도 증가
+- 순서무시
+- 해시 함수에 의존
+
+## HashTable vs HashMap
+
+---
+
+Key-Value 구조 및 key에 대한 Hash가 Value를 관리하는것은 동일하다.
+
+1. HashTable
+   - 동기
+   - Key-Value값으로 null이 미허용된다. (Key가 hashcode(), equals()를 사용해서)
+   - Hash Function과 separate Chaining을 사용해서 비교적 충돌이 덜 발생한다.
+2. HashMap
+   - 비동기 (멀티스레드 환경에선 주의.)
+   - Key-Value값으로 null이 허용
+
+## HashTable 성능
+
+---
+
+|  | 평균 | 최악 |
+| --- | --- | --- |
+| 탐색 | O(1) | O(N) |
+| 삽입 | O(1) | O(N) |
+| 삭제 | O(1) | O(N) |
