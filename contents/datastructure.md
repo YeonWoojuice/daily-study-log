@@ -1,11 +1,29 @@
-# 자료구조 - Hash Table
+# 자료구조
 
-## 1. HashTable 개념
+[전체 분야](../README.md) · [노트 편집](https://github.com/YeonWoojuice/daily-study-log/edit/main/contents/datastructure.md) · [포크 답변](https://github.com/YeonWoojuice/tech-interview/blob/master/contents/datastructure.md)
+
+## 진도표
+
+- [ ] Array
+- [ ] LinkedList
+- [ ] [Hash Table](#hash-table)
+- [ ] [Stack](#stack)
+- [ ] Queue
+- [ ] Graph
+- [ ] Tree
+- [ ] 그래프(Graph)와 트리(Tree)의 차이점
+- [ ] Binary Heap
+- [ ] Red-Black Tree
+- [ ] B+ Tree
+
+## Hash Table
+
+### 1. HashTable 개념
 
 - Key와 Value가 1대1 매핑되어 저장되는 자료구조다. (연관배열)
 - key로 Value를 도출한다.
 
-## 2. HashTable 기능
+### 2. HashTable 기능
 
 - 기능은 연관배열과 동일하다.
 - Key, Value가 주어었을때 두 값을 저장
@@ -13,7 +31,7 @@
 - 기존 key값에 새로운 value가 주어졌을때, 기존 value를 새로은 value로 대체한다.
 - key값이 주어졌을때 연관된 value값을 삭제한다.
 
-## 3. HashTable 구조
+### 3. HashTable 구조
 
 - key, hashfunction, hash, 저장소(slot, bucket)으로 구성됨
 
@@ -34,18 +52,18 @@
   - 저장소에 최종적으로 저장되는 값
   - 키와 매칭되어 검색, 삭제, 조회, 접근 가능
 
-## 4. HashTable 동작 과정
+### 4. HashTable 동작 과정
 
 1. Key → Hash function 결과 = Hash
 2. Hash를 배열의 Index로 사용
 3. 해당 Index에 Value를 저장함.
 
-## 5. Hash 충돌
+### 5. Hash 충돌
 
 - 서로 다른 key가 Hash function에서 중복 Hash로 나오는 경우
 - 충돌이 많아질수록 시간복잡도가 O(1)에서 O(n)으로 증가
 
-### 1. Separate Chaining
+#### 1. Separate Chaining
 
 - JDK 내부에서 사용하는 충돌처리 방식
 - Linked List (데이터 6개 이하) Red-Black Tree (데이터 8개 이상) 사용
@@ -56,19 +74,19 @@
 - key에 대한 value 탐색 시에는 index가 가리키고 있는 Linked List를 선형탐색하여 Value를 반환 (삭제도 마찬가지)
 - Linked List 구조를 사용하기 때문에 추가 데이터 수 제약이 적다.
 
-### 2. Open Addressing
+#### 2. Open Addressing
 
 - 추가 메모리 공간을 사용하지 않고, HashTable공간에 빈공간을 사용하는 방법
 - Seperate Chaining 방식에 비해 적은 메모리를 사용한다.
 - 선형 탐사, 이차 탐사, 이중 해시 방법이 있다.
 
-### 3. Resizing
+#### 3. Resizing
 
 - 저장공간이 일정수준 채워지면, Separate Chaining은 성능을 향상시키기 위해, Open Adressing은 배열크기 확장을 위해 Resizing을 한다.
 - 보통 두배로 확장한다.
 - 확장 임계점은 현재 데이터 개수가 Hash Bucket 개수의 75% 가 될때이다.
 
-## HashTable 장점
+### HashTable 장점
 
 - 적은 리소스로 많은 데이터를 효율적으로 관리할 수 있다.
   - HDD, Cloud의 많은 데이터를 Hash로 매핑하여 작은 크기의 캐시 메모리로 프로세스를 관리할 수 있다.
@@ -79,14 +97,14 @@
   - get, put기능 캐시 로직 추가시 hit하는 데이터 바로검색 가능
 - 중복 제거에 유용하다.
 
-## HashTable 단점
+### HashTable 단점
 
 - 충돌발생가능성
 - 공간복잡도 증가
 - 순서무시
 - 해시 함수에 의존
 
-## HashTable vs HashMap
+### HashTable vs HashMap
 
 Key-Value 구조 및 key에 대한 Hash가 Value를 관리하는것은 동일하다.
 
@@ -98,10 +116,43 @@ Key-Value 구조 및 key에 대한 Hash가 Value를 관리하는것은 동일하
    - 비동기 (멀티스레드 환경에선 주의.)
    - Key-Value값으로 null이 허용
 
-## HashTable 성능
+### HashTable 성능
 
 |  | 평균 | 최악 |
 | --- | --- | --- |
 | 탐색 | O(1) | O(N) |
 | 삽입 | O(1) | O(N) |
 | 삭제 | O(1) | O(N) |
+
+[진도표로 돌아가기](#진도표)
+
+## Stack
+
+### stack의 개념
+
+- 한쪽으로만 자료를 넣었다 뺄수 있는 Last In First Out 형태의 자료구조
+
+### stack의 연산
+
+- Last In First Out을 따르고, 가장 마지막으로 추가한 항목이 가장 처음으로 삭제 됨
+  - pop(): 가장 위에 있는 항목 삭제
+  - push(list): list하나를 스택 맨 위에 추가
+  - peek(): 스택의 가장위에있는 항목 반환
+  - isEmpty(): 스택이 비어있으면 true 반환
+
+### stack의 사용사례
+
+- 재귀 알고리즘
+  - 재귀 알고리즘에서 stack이 유용하다
+    - 재귀함수를 호출할때 스택에 임시 데이터를 추가한다
+    - 재귀함수를 빠져나오고 backtrack 추격 검색할때 스택의 임시데이터를 꺼낸다
+    - 이런 일련의 과정을 직관적으로 수행할 수 있게 한다.
+    - 재귀 알고리즘의 반복적 형태를 iterative 구현할수 있게 해준다
+- 웹 브라우저 검색 기록
+- 실행 취소 undo
+- 문자열 역추적
+- 후위 표기법계산
+- 수식의 괄호 검사 (연산자 우선순위표현을 위한 괄호 검사)
+  - 바른 괄호 문자열 VPS valid Parenthesis string.  판단
+
+[진도표로 돌아가기](#진도표)

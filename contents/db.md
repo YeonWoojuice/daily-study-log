@@ -1,0 +1,22 @@
+# 데이터베이스
+
+[전체 분야](../README.md) · [노트 편집](https://github.com/YeonWoojuice/daily-study-log/edit/main/contents/db.md) · [포크 답변](https://github.com/YeonWoojuice/tech-interview/blob/master/contents/db.md)
+
+## 진도표
+
+- [ ] 데이터베이스 풀
+- [ ] 정규화(1차 2차 3차 BCNF)
+- [ ] 트랜잭션(Transaction) 이란
+- [ ] 트랜잭션 격리 수준(Transaction Isolation Level)
+- [ ] Join
+- [ ] SQL injection
+- [ ] Index란
+- [ ] Statement와 PrepareStatement
+- [ ] RDBMS와 NoSQL
+- [ ] 효과적인 쿼리 저장
+- [ ] 옵티마이저(Optimizer)란
+- [ ] Replication
+- [ ] 파티셔닝(Partitioning)
+- [ ] 샤딩(Sharding)
+- [ ] 객체 관계 매핑(Object-relational mapping, ORM)이란
+- [ ] java JDBC
