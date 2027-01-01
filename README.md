@@ -1,6 +1,6 @@
 # 하루 한 주제 · 기술 면접 공부 기록
 
-[Hash Table](contents/datastructure.md#hash-table) · [Stack](contents/datastructure.md#stack) · [Queue](contents/datastructure.md#queue)
+[Hash Table](contents/datastructure.md#hash-table) · [Stack](contents/datastructure.md#stack) · [Queue](contents/datastructure.md#queue) · [Graph](contents/datastructure.md#graph)
 
 ## 분야별 노트
 
